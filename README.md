@@ -26,10 +26,44 @@ The original non-Extra release (`ULJM05781`) is **not** supported – its code i
 
 1. Download **`ULJM05957.ini`** from the [latest release](https://github.com/RogiroRuka/vc3-ppsspp-modern-controls/releases/latest) (or take [`cheats/ULJM05957.ini`](cheats/ULJM05957.ini) from the repository) and copy it into your PPSSPP memory stick folder:
    `memstick/PSP/Cheats/ULJM05957.ini`
-   (If the file already exists and you want to keep your own cheats, append the contents instead.)
+   (If the file already exists, see [Adding to an existing cheat file](#adding-to-an-existing-cheat-file).)
 2. In PPSSPP: **Settings → System → Enable cheats** = on.
 3. Map the **right analog stick**: **Settings → Controls → Control mapping**, section *Extended PSP controls* (right analog up/down/left/right), and move your controller's right stick for each direction.
-4. Start the game, open **Pause (Esc) → Cheats** and pick the cheats you want.
+4. Start the game, open **Pause (Esc) → Cheats** and pick the cheats you want. If the game was already running when you copied the file, open the Cheats menu once so PPSSPP reloads it.
+
+### Where is the memstick folder?
+
+| Platform | Default location |
+|---|---|
+| Windows (portable / zip) | `memstick\` next to `PPSSPPWindows64.exe` |
+| Windows (installer) | `Documents\PPSSPP\` |
+| Linux | `~/.config/ppsspp/` |
+| macOS | `~/Library/Application Support/PPSSPP/` (or `~/.config/ppsspp/`) |
+| Android | `PSP/` on your storage (or the folder chosen under *Settings → System → Memory stick folder*) |
+
+If you are unsure: in PPSSPP open **Settings → System**, the memory stick folder is shown there. Create the `Cheats` folder inside `PSP/` if it does not exist yet.
+
+### Adding to an existing cheat file
+
+The file is plain text. Each cheat starts with a `_C` line (`_C1` = enabled, `_C0` = disabled, followed by the name shown in the menu) and is followed by its `_L` code lines:
+
+```
+_S ULJM-05957                          <- game ID (only once, at the top)
+_G Senjou no Valkyria 3 EXTRA EDITION  <- game name (only once)
+_C1 Analog movement (...)              <- cheat 1
+_L 0xD03B2A8A 0x00008488               <- its code lines
+_L 0x203B2A88 0x24080008
+_C0 Faster character turning (x2) ...  <- cheat 2
+_L ...
+```
+
+If you already have a `ULJM05957.ini` with your own cheats:
+
+1. Open both files in a text editor.
+2. From the downloaded file, copy every `_C` line you want **together with all `_L` lines below it**, up to the next `_C` line. Skip the `_S` and `_G` lines.
+3. Paste them at the end of your existing file and save.
+
+You can also copy only the cheats you need, e.g. just the 100 % camera level.
 
 ### Optional: mouse camera
 In the control mapping, assign mouse movement to the right-stick directions. PPSSPP then feeds the mouse into the right stick and the camera cheat uses it like a real stick.
