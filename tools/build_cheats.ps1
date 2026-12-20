@@ -214,6 +214,14 @@ $Regs = @{zero=0;at=1;v0=2;v1=3;a0=4;a1=5;a2=6;a3=7;t0=8;t1=9;t2=10;t3=11;t4=12;
   $jalB = 0x0C000000 -bor (($labels['stubB'] -shr 2) -band 0x3FFFFFF)
   $lines += '_L 0xD0091F22 0x00000E20'; $lines += ('_L 0x20091F20 0x{0:X8}' -f $jalA)
   $lines += '_L 0xD0092086 0x00000E20'; $lines += ('_L 0x20092084 0x{0:X8}' -f $jalB)
+  # disable the button camera: nop the stores that apply the L/R (yaw) and Triangle/Cross (pitch) steps;
+  # the L+R recenter code is left untouched
+  $lines += @(
+    '_L 0xD0091F16 0x0000AE04', '_L 0x20091F14 0x00000000'
+    '_L 0xD0091FA2 0x0000AE04', '_L 0x20091FA0 0x00000000'
+    '_L 0xD009207A 0x0000AE04', '_L 0x20092078 0x00000000'
+    '_L 0xD0092106 0x0000AE04', '_L 0x20092104 0x00000000'
+  )
   return $lines
 }
 
@@ -247,21 +255,11 @@ foreach ($p in $Sensitivities) {
   $yaw   = $BaseYawDegPerSec   * $p / 100.0 / $CameraUpdatesPerSecond * $UnitsPerDegree
   $pitch = $BasePitchDegPerSec * $p / 100.0 / $CameraUpdatesPerSecond * $UnitsPerDegree
   $on = if ($p -eq $DefaultSensitivity) { 1 } else { 0 }
-  $out.Add(('_C{0} Right-stick camera - sensitivity {1}% ({2} deg/s) - enable only ONE' -f $on, $p, [int]($BaseYawDegPerSec * $p / 100)))
+  $out.Add(('_C{0} Right-stick camera {1}% ({2} deg/s, button camera off) - enable only ONE' -f $on, $p, [int]($BaseYawDegPerSec * $p / 100)))
   $out.AddRange([string[]](Build-CameraCode $yaw $pitch $alpha))
 }
 
-$out.AddRange([string[]]@(
-'_C1 Disable button camera (L/R no longer rotate, Triangle/Cross no longer tilt; L+R still recenters)'
-'_L 0xD0091F16 0x0000AE04'
-'_L 0x20091F14 0x00000000'
-'_L 0xD0091FA2 0x0000AE04'
-'_L 0x20091FA0 0x00000000'
-'_L 0xD009207A 0x0000AE04'
-'_L 0x20092078 0x00000000'
-'_L 0xD0092106 0x0000AE04'
-'_L 0x20092104 0x00000000'
-))
+
 
 [IO.File]::WriteAllText([IO.Path]::GetFullPath($OutFile), ($out -join "`r`n") + "`r`n")
 Write-Host "Written: $OutFile ($($out.Count) lines)"

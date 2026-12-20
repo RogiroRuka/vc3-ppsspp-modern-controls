@@ -13,7 +13,7 @@ The Action Mode camera lives in a structure (`s0` inside the camera function) wi
 
 The camera update function (around `0x08891E00`) runs 30 times per second. It reads L/R and △/× as digital inputs and adds a fixed step to yaw/pitch, which is why the original camera has only one speed.
 
-### Disable button camera
+### Button camera (disabled by every right-stick camera cheat)
 The four stores that apply the button steps are replaced with `nop`:
 `0x08891F14`, `0x08892078` (`sw a0, 0x598(s0)`, yaw) and `0x08891FA0`, `0x08892104` (`sw a0, 0x594(s0)`, pitch).
 The L+R "recenter" code is not touched.

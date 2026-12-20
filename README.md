@@ -5,7 +5,7 @@ CWCheat patches that give **Valkyria Chronicles 3 EXTRA EDITION** (PSP, `ULJM059
 - **Analog right-stick camera** – smooth, speed depends on how far you push the stick (the original camera only turns at one fixed speed with L/R and △/×).
 - **True 360° analog movement** – the original snaps the left stick to almost 8 directions and stops the character on every larger direction change.
 - **Faster, more responsive character turning** while running.
-- **Button camera can be disabled** so L/R and △/× no longer move the camera.
+- **Button camera disabled** – the camera cheat also stops L/R and △/× from moving the camera, so the right stick is the only camera control.
 
 Everything runs inside the emulator: no external tools, no background programs. It works on every platform PPSSPP runs on (Windows, Linux, macOS, Android, Steam Deck …).
 
@@ -36,8 +36,7 @@ In the control mapping, assign mouse movement to the right-stick directions. PPS
 | Analog movement (360 degrees, no stop when changing direction) | on | Removes the 50 % per-axis dead zone that snapped the stick to the axes, and raises the "stop and turn on the spot" threshold from 60° to 135°. |
 | Faster character turning (x2) | off | Character turns toward the stick direction twice as fast. |
 | Much faster character turning (x3) | on | Three times as fast. Enable only one of the two turning options. |
-| Right-stick camera – sensitivity 50 % … 200 % | 100 % on | Analog camera on the right stick. 100 % = 200°/s turn, 80°/s tilt at full deflection. **Enable only one sensitivity.** |
-| Disable button camera | on | L/R no longer rotate, △/× no longer tilt the camera in Action Mode. L+R together still recenters the camera behind the unit. |
+| Right-stick camera 50 % … 200 % | 100 % on | Analog camera on the right stick. 100 % = 200°/s turn, 80°/s tilt at full deflection. Also disables the button camera: L/R no longer rotate, △/× no longer tilt in Action Mode; L+R together still recenters the camera behind the unit. **Enable only one level.** |
 
 ### Notes
 - PPSSPP does not restore patched game code when you untick a cheat. To fully revert a cheat, untick it and restart the game (or load a save state made without it).
@@ -61,4 +60,4 @@ This project contains only cheat codes and tools written for it. It does **not**
 
 ## License
 
-[MIT](LICENSE)
+Created by **Hafen**. Released into the **public domain** ([The Unlicense](LICENSE)) – no copyright, do whatever you want with it.
