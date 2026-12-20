@@ -1,4 +1,4 @@
-# Modern Controls for Valkyria Chronicles 3 (PPSSPP)
+# Modern Controls for Valkyria Chronicles 3 Extra Edition (PPSSPP)
 
 CWCheat patches that give **Valkyria Chronicles 3 EXTRA EDITION** (PSP, `ULJM05957`) modern third-person controls in the [PPSSPP](https://www.ppsspp.org/) emulator:
 
@@ -8,6 +8,9 @@ CWCheat patches that give **Valkyria Chronicles 3 EXTRA EDITION** (PSP, `ULJM059
 - **Button camera disabled** – the camera cheat also stops L/R and △/× from moving the camera, so the right stick is the only camera control.
 
 Everything runs inside the emulator: no external tools, no background programs. It works on every platform PPSSPP runs on (Windows, Linux, macOS, Android, Steam Deck …).
+
+## Disclaimer
+This Repo was 100% made by Claude I only know the superficial details of how it works. The code is free to be used and distributed however you wish i do not claim any IP over it. There might be issues when you apply it yourself since I am unsure how specific this is to my machine. Enjoy your enhanced playthrough of VC3
 
 ## Requirements
 
