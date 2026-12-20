@@ -10,7 +10,7 @@ CWCheat patches that give **Valkyria Chronicles 3 EXTRA EDITION** (PSP, `ULJM059
 Everything runs inside the emulator: no external tools, no background programs. It works on every platform PPSSPP runs on (Windows, Linux, macOS, Android, Steam Deck …).
 
 ## Disclaimer
-This Repo was 100% made by Claude I only know the superficial details of how it works. The code is free to be used and distributed however you wish i do not claim any IP over it. There might be issues when you apply it yourself since I am unsure how specific this is to my machine. Enjoy your enhanced playthrough of VC3
+This Repo was 100% made by Claude I only know the superficial details of how it works. The code is free to be used and distributed however you wish i do not claim any IP over it. There might be issues when you apply it yourself since I am unsure how specific this is to my machine. Enjoy your enhanced playthrough of VC3!
 
 This project contains only cheat codes and tools written for it. It does **not** contain any game data, ISO images or BIOS files. You need your own legally obtained copy of the game.
 
