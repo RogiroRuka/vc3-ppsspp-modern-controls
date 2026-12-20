@@ -12,6 +12,8 @@ Everything runs inside the emulator: no external tools, no background programs. 
 ## Disclaimer
 This Repo was 100% made by Claude I only know the superficial details of how it works. The code is free to be used and distributed however you wish i do not claim any IP over it. There might be issues when you apply it yourself since I am unsure how specific this is to my machine. Enjoy your enhanced playthrough of VC3
 
+This project contains only cheat codes and tools written for it. It does **not** contain any game data, ISO images or BIOS files. You need your own legally obtained copy of the game.
+
 ## Requirements
 
 - PPSSPP (tested with **v1.19.3**)
@@ -57,9 +59,6 @@ The camera cheat is a small MIPS routine. [`tools/build_cheats.ps1`](tools/build
 
 How everything works (addresses, hooks, memory layout) is documented in [`docs/TECHNICAL.md`](docs/TECHNICAL.md).
 
-## Disclaimer
-
-This project contains only cheat codes and tools written for it. It does **not** contain any game data, ISO images or BIOS files. You need your own legally obtained copy of the game.
 
 ## License
 
