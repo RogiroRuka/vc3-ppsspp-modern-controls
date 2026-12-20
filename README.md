@@ -24,7 +24,7 @@ The original non-Extra release (`ULJM05781`) is **not** supported – its code i
 
 ## Installation
 
-1. Copy [`cheats/ULJM05957.ini`](cheats/ULJM05957.ini) into your PPSSPP memory stick folder:
+1. Download **`ULJM05957.ini`** from the [latest release](https://github.com/RogiroRuka/vc3-ppsspp-modern-controls/releases/latest) (or take [`cheats/ULJM05957.ini`](cheats/ULJM05957.ini) from the repository) and copy it into your PPSSPP memory stick folder:
    `memstick/PSP/Cheats/ULJM05957.ini`
    (If the file already exists and you want to keep your own cheats, append the contents instead.)
 2. In PPSSPP: **Settings → System → Enable cheats** = on.
